@@ -72,6 +72,22 @@ $(this).addClass("aktywna");
       
        $("#info").text("Otwarto panel: " + nazwaPrzycisku);
 $(".zakladka").eq(0).click();
+
+
+
+// Zadanie 19: Akordeon
+// Kliknięcie w nagłówek h3 pokazuje jego treść i dodaje nagłówkowi klasę .otwarta.
+// Otwarta może być tylko jedna sekcja naraz — pozostałe zamykamy (hide, removeClass). 
+// Ponowne kliknięcie w otwartą sekcję zamyka ją.
+// Подсказка: $(this).next(".tresc"), $(".tresc").hide(), .toggle(), .hasClass("otwarta").
+
+$("h3").on("click", function(){
+    let tresc  =$(this).next(".tresc")
+    if($(this).hasClass("ptwartga"))
+})
+
+
+
   //
 })
     </script>
@@ -87,6 +103,11 @@ $(".zakladka").eq(0).click();
 
         .panel { display: none; }
         .aktywna { background: gold; }
+
+
+        .tresc { display: none; }
+         h3 { cursor: pointer; } 
+         .otwarta { background: lightyellow; }
 
             /*  */
         </style>
@@ -115,6 +136,20 @@ $(".zakladka").eq(0).click();
 <div class="panel" id="p2">Cennik usług</div>
 <div class="panel" id="p3">Dane kontaktowe</div>
 <p id="info"></p>
+
+
+<div class="sekcja">
+  <h3>Sekcja 1</h3>
+  <div class="tresc">Treść pierwszej sekcji.</div>
+</div>
+<div class="sekcja">
+  <h3>Sekcja 2</h3>
+  <div class="tresc">Treść drugiej sekcji.</div>
+</div>
+<div class="sekcja">
+  <h3>Sekcja 3</h3>
+  <div class="tresc">Treść trzeciej sekcji.</div>
+</div>
 
         <!--  -->
 </body>

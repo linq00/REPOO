@@ -1,0 +1,74 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <title>strona glowna</title>
+        <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+      
+      <script>
+$(function() {
+// Przy każdej zmianie tekstu pokazuj, 
+// ile znaków zostało.
+//  Gdy zostało mniej niż 20 — licznik czerwony,
+//  w przeciwnym razie czarny.
+//  Przycisk „Wyślij” jest aktywny tylko,
+//  gdy tekst po trim() nie jest pusty.
+//  Po kliknięciu wypisz w #info „Wysłano X znaków”
+//  i wyczyść pole.
+// Подсказка: как в z15, input, .val().length.
+// Уровень 3 — зачётный (14–20)
+
+$("#komentarz").on("input", function(){
+    let dlugosc = $("#komentarz").val().length
+    let ost = 80 - dlugosc
+    $("#licznik").text(ost)
+
+    if(ost<=20){
+        $("#licznik").css("color", "red").text(ost)
+    }else{
+         $("#licznik").css("color", "black").text(ost)
+    }
+ let text = $("#komentarz").val().trim()
+if(text === ""){
+$("#wyslij").prop("disabled", "true")
+}else{
+    $("#wyslij").removeAttr("disabled")
+}
+
+
+$("#wyslij").on("click", function(){
+    $("#info").text("wyslano "+ dlugosc)
+ })
+
+})
+
+ 
+
+
+
+  //fun
+})
+    </script>
+        <style>
+        
+            /*  */
+        </style>
+<body>
+
+      <!-- Zadanie 13: Limit znaków w komentarzu -->
+<textarea id="komentarz" maxlength="80"></textarea>
+<p>Pozostało: <span id="licznik">80</span></p>
+<button id="wyslij" disabled>Wyślij</button>
+<p id="info"></p>
+        <!--  -->
+</body>
+</html>

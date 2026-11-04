@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <title>strona glowna</title>
+        <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+      
+      <script>
+            $(function() {
+            
+//  Po kliknięciu „Start” pojawia się czerwone koło w losowym miejscu 
+// (position: absolute, left 0–600 px, top 0–400 px),
+//  a przycisk znika (hide).
+//   Kliknięcie w koło zwiększa punkty o 1 
+//   i przenosi koło w nowe losowe miejsce.
+//    Po 10 punktach koło znika, 
+//    a w #punkty pojawia się „10 — koniec gry!”, przycisk wraca.
+// Подсказка: элемент создаётся в переменную
+//  let k = $("<div id='kolko'></div>") 
+//  и работаете с ней, не с $(".k") (ошибка из z12); 
+//  отдельная функция losuj(max): Math.floor(Math.random()*max).
+
+$("#start").on("click", function(){
+
+    $("body").append("<div id='kolko'></div>")
+
+    $("#kolko").css({
+        "margin-left":Math.floor((Math.random()*600)+1)+ "px",
+        "margin-top":Math.floor((Math.random()*400)+1)+ "px"
+
+    })
+
+
+
+    let licz = 0
+    $("#start").hide()
+    $("#punkty").text("")
+
+$("#kolko").on("click", function(){
+  
+if(licz == 3){
+  
+   $("#kolko").remove() 
+   $("#punkty").text("10 konic gry")
+   $("#start").show()
+    //  licz = 0
+ 
+}else{
+       $("#punkty").text("")
+    // $("#punkty").text(licz)
+    licz++
+$("#punkty").text(licz)
+      $(this).css({
+        "margin-left":Math.floor((Math.random()*600)+1)+ "px",
+        "margin-top":Math.floor((Math.random()*400)+1)+ "px"
+    })
+    
+} 
+
+
+ 
+})
+
+
+
+
+})
+
+
+
+  //
+            })
+    </script>
+        <style>
+        #kolko { 
+            width: 40px;
+             height: 40px;
+              border-radius: 50%;
+             background: red; 
+             position: absolute;
+            }
+            /*  */
+        </style>
+<body>
+      <!-- Zadanie 14: Kliker (доведённый z11/z12) -->
+<button id="start" style="position:fixed; top:10px; right:10px">Start</button>
+<p style="position:fixed; top:50px; right:10px">Punkty: <span id="punkty">0</span></p>
+<style></style>
+        <!--  -->
+</body>
+</html>
+
+

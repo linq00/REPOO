@@ -1,0 +1,193 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <title>strona glowna</title>
+        <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+      
+<script>
+$(function(){
+              
+// Prawidłowe odpowiedzi: 1→b, 2→b, 3→a. 
+// Po kliknięciu „Sprawdź” sprawdź, czy na wszystkie pytania udzielono odpowiedzi
+//  (jeśli nie — „Odpowiedz na wszystkie pytania!” na czerwono).
+//  W przeciwnym razie wypisz wynik „Poprawne: X/3”; 3/3 — zielony, 2/3 — pomarańczowy, mniej — czerwony.
+// Подсказка: $("input[name='p1']:checked").val() вернёт undefined, если ничего не выбрано.
+    
+    $("#sprawdz").on("click", function(){
+        let licz =0;
+let odp1 = $("input[name='p1']:checked").val();
+        let odp2 = $("input[name='p2']:checked").val();
+        let odp3 = $("input[name='p3']:checked").val();
+    let wynik = $("#wynik")
+
+      if(odp1 === undefined || odp2 === undefined || odp3 === undefined){
+            wynik.css("color", "red").text("Odpowiedz na wszystkie pytania!");
+            // return; // Прерываем выполнение функции, дальше не считаем
+        }
+
+    if($("input[name='p1']:checked").val() === "a"){
+        licz+0
+    }else{
+        licz++
+    }
+
+    if($("input[name='p2']:checked").val() === "a"){
+        licz+0
+    }else{
+        licz++
+    }
+    if($("input[name='p3']:checked").val() === "a"){
+        licz++
+    }else{
+        licz+0
+    }
+
+    if( licz == 3){
+        wynik.css("color", "green").text("Poprawne:"+licz+" /3")
+    }else if( licz == 2){
+        wynik.css("color", "orange").text("Poprawne:"+licz+" /3")
+    }else if( licz == 1 || licz==0){
+        wynik.css("color", "red").text("Poprawne:"+licz+" /3")
+    
+}
+
+    })
+
+
+
+
+// Dodawanie zadania przyciskiem lub klawiszem Enter w polu (puste — odrzuć).
+// Kliknięcie w zadanie przełącz klasę .zrobione (toggleClass).
+//  #ile pokazuje liczbę zadań bez klasy .zrobione.
+//  „Usuń wykonane” usuwa wszystkie z klasą .zrobione. 
+// Po każdej zmianie aktualizuj licznik.
+// Подсказка: функция aktualizuj() для пересчёта; 
+// $("li:not(.zrobione)").length; делегирование $("#lista").on("click", "li", ...).
+
+$("#forma").on("submit", function(e){
+    e.preventDefault()
+ let inpzad = $("#zadanie").val().trim()
+ if (inpzad === "") {
+          return;
+    }
+
+
+ $("#lista").append("<li>"+ inpzad+"</li>")
+aktualizuj();
+
+})
+
+ $("#lista").on("click","li", function(){
+    $(this).toggleClass("zrobione")
+aktualizuj();
+ })
+
+$("#usunWykonane").on("click", function(e){
+    e.preventDefault();
+        $(".zrobione").remove();
+aktualizuj();
+ 
+})
+ function aktualizuj(){
+    let licz = $("li:not(.zrobione)").length
+    $("#ile").text(licz)
+ }       
+aktualizuj()
+
+
+
+// Kwadrat porusza się strzałkami o 10 px. 
+// Jabłko pojawia się w losowym miejscu (0–400 px).
+//  Gdy kwadrat nachodzi na jabłko, 
+//  jabłko pojawia się w nowym miejscu,
+//   kwadrat powiększa się o 10 px (szerokość i wysokość),
+//    a #wynik zwiększa się o 1. 
+//    Gdy wynik osiągnie 5 — wypisz „Wygrałeś!” i zablokuj ruch.
+// Подсказка: координаты — переменные x, y; 
+// пересечение прямоугольников: x < jx + 20 && x + w > jx && y < jy + 20 && y + w > jy;
+//  размер квадрата — $("#kw").width().
+
+$("body").on("keydown", function(){
+       let kx = 0
+        let ky = 0
+    if(event.key == "ArrowUp"){
+        ky+=10
+     $("#kw").attr("margin-top" +ky+ "px")
+
+    }
+    if(event.key == "ArrowDown"){
+        ky-=10
+     $("#kw").attr("margin-top" +ky+ "px")
+
+    }
+    if(event.key == "ArrowRight"){
+        kx+=10
+     $("#kw").attr("margin-left" +kx+ "px")
+
+    }
+    if(event.key == "ArrowLeft"){
+        kx-=10
+     $("#kw").attr("margin-left" +kx+ "px")
+
+    }
+})
+
+
+
+  //
+})
+</script>
+        <style>
+        .zrobione { text-decoration: line-through; color: grey; }
+            /*  */
+        </style>
+<body>
+      
+
+<!-- Zadanie 17: Quiz -->
+
+
+    <p>1. Stolica Polski?</p>
+<label><input type="radio" name="p1" value="a"> Kraków</label>
+<label><input type="radio" name="p1" value="b"> Warszawa</label>
+
+<p>2. 2 + 2 * 2 = ?</p>
+<label><input type="radio" name="p2" value="a"> 8</label>
+<label><input type="radio" name="p2" value="b"> 6</label>
+
+<p>3. jQuery to...</p>
+<label><input type="radio" name="p3" value="a"> biblioteka JavaScript</label>
+<label><input type="radio" name="p3" value="b"> język bazodanowy</label>
+
+<button id="sprawdz">Sprawdź</button>
+<p id="wynik"></p>
+
+
+<!-- Zadanie 16: Lista zadań (to-do) -->
+ <form id="forma">
+<input type="text" id="zadanie" placeholder="Nowe zadanie">
+<button type="submit" id="dodaj">Dodaj</button>
+<ul id="lista"></ul>
+<p>Do zrobienia: <span id="ile">0</span></p>
+<button  id="usunWykonane">Usuń wykonane</button>
+</form>
+
+
+<!-- Zadanie 15: Kwadrat i jabłko (доведённый z10) -->
+<div id="kw" style="width:50px;height:50px;background:red;position:absolute;left:0;top:0"></div>
+<div id="jabko" style="width:20px;height:20px;background:green;position:absolute"></div>
+<p>Wynik: <span id="wynik">0</span></p>
+
+
+
+        <!--  -->
+</body>
+</html>
+
