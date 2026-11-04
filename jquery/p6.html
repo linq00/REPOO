@@ -52,6 +52,43 @@ $("#wyslij").on("click", function(){
 })
 
  
+// Przy pomocy jednego .each policz sumę cen i wypisz ją w #suma.
+//  W #srednia wypisz średnią z dwoma miejscami po przecinku 
+//  (toFixed(2)). 
+//  Wszystkie produkty droższe niż 20 zł dostają klasę .drogo (czerwony tekst),
+//   parzyste (według indeksu) — szare tło.
+//    Pierwszy produkt droższy niż 40 zł
+//     podświetl na niebiesko i wypisz jego nazwę w konsoli.
+// Подсказка: .data("cena") даёт число,
+//  не вкладывайте один .each внутрь другого (ошибка из z8); 
+//  «первый дорогой» — флаг или return false в отдельном .each.
+
+let suma = 0
+let avg =0 
+
+$("li").each(function(i){
+suma += $(this).data("cena")
+avg = suma /$("li").length
+
+
+if($(this).data("cena")>20){
+$(this).addClass("drogo")
+}
+
+
+if(i %2 ===0){
+$(this).css("color", "gray")    
+}
+
+
+if($(this).data("cena")>40){
+$(this).first().css("color", "blue")
+console.log($(this).text())
+}
+
+})
+$("#suma").text(suma)
+$("#srednia").text(avg.toFixed(2))
 
 
 
@@ -59,7 +96,9 @@ $("#wyslij").on("click", function(){
 })
     </script>
         <style>
-        
+        .drogo{
+            color: red;
+        }
             /*  */
         </style>
 <body>
@@ -70,5 +109,23 @@ $("#wyslij").on("click", function(){
 <button id="wyslij" disabled>Wyślij</button>
 <p id="info"></p>
         <!--  -->
+
+
+
+
+<!-- Zadanie 12: Ceny z data-cena -->
+<ul id="produkty">
+  <li data-cena="12">Chleb</li>
+  <li data-cena="35">Ser</li>
+  <li data-cena="8">Woda</li>
+  <li data-cena="50">Szynka</li>
+  <li data-cena="22">Masło</li>
+</ul>
+<p id="suma"></p>
+<p id="srednia"></p>
+
 </body>
 </html>
+
+
+

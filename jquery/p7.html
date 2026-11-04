@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+  <title>strona glowna</title>
+    <script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U=" crossorigin="anonymous"></script>
+      
+<script>
+$(function() {
+              
+// Strzałkami (ArrowLeft, ArrowRight, ArrowUp, ArrowDown)
+//  przesuwaj kwadrat o 10 px (zmieniaj left i top).
+//   Kwadrat nie może wyjść poza obszar 0–400 px w obu osiach. 
+//   Aktualną pozycję wypisuj w #x i #y.
+//    Klawisz Escape wraca do (0, 0).
+// Подсказка: keydown, e.key, параметр e, переменные x, y снаружи; 
+// проверьте, что вверх уменьшает top (ошибка w/s в z10).
+let x = 0;
+    let y = 0;
+$("body").on("keydown", function(e){
+
+    if(e.key === "ArrowLeft"){
+           x-=10
+    }else if(e.key === "ArrowRight"){
+            x+=10
+    }else if(e.key === "ArrowUp"){
+            y-=10
+    }else if(e.key === "ArrowDown"){
+            y+=10
+    }
+
+  if(e.key === "Escape"){
+        x=0
+        y=0
+    }   
+
+if(x<0) x=0
+if(x>400) x =400
+if(y<0) y=0
+if(y>600)y=600
+
+$("#kw").css({
+"left": x + "px",
+"top": y + "px"
+})
+
+$("#x").text(x)
+$("#y").text(y)
+
+})
+
+
+// Przelicz sumę po każdej zmianie rozmiaru lub
+//  dodatków. Przycisk „Zamów” jest aktywny tylko,
+// gdy zaznaczono #akcept (użyj jednej linii z prop).
+// Po kliknięciu przycisku wypisz pod spodem „Zamówiono za X zł”.
+// Подсказка: Number($("#rozmiar").val()),
+//  $(".dodatek:checked").each(...), .prop("disabled", 
+//  !$(this).is(":checked")).
+// Функция для пересчета всей суммы заказа
+    function obliczCene() {
+        // 1. Берем базовую цену из выбранного option в select (превращаем в число через Number)
+        let suma = Number($("#rozmiar").val());
+
+        // 2. Добавляем стоимость каждого отмеченного чекбокса с классом .dodatek
+        $(".dodatek:checked").each(function(){
+            suma += Number($(this).val());
+        });
+
+        // 3. Выводим итоговую сумму в элемент #suma
+        $("#suma").text(suma);
+    }
+
+    // Вызываем функцию один раз при загрузке страницы, чтобы сразу посчитать стартовую цену
+    obliczCene();
+
+    // Пересчитываем при изменении размера пиццы (событие change)
+    $("#rozmiar").on("change", function(){
+        obliczCene();
+    });
+
+    // Пересчитываем при клике на любой из дополнительных ингредиентов
+    $(".dodatek").on("change", function(){
+        obliczCene();
+    });
+
+    // Управление кнопкой "Zamów" (активна только если #akcept отмечен)
+    $("#akcept").on("change", function(){
+        // Упрощенный вариант в одну строку, как в подсказке:
+        $("#zamow").prop("disabled", !$(this).is(":checked"));
+    });
+
+    // Обработка нажатия на кнопку "Zamów"
+    $("#zamow").on("click", function(){
+        let finalnaCena = $("#suma").text();
+        // Можешь вывести результат в какой-нибудь тег или алерт (в задании сказано "выпишите под сбором", обычно для этого создают пустой <p id="info"></p> или выводят в существующий)
+        alert("Zamówiono za " + finalnaCena + " zł");
+    });
+
+  //fun
+})
+</script>
+<style>
+        
+            /*  */
+        </style>
+<body>
+      
+
+    <!-- Zadanie 10: Ruch kwadratu -->
+<div id="kw" style="width:50px;
+height:50px;
+background:red;
+position:absolute;
+left:0;top:0"></div>
+<p>Pozycja: x=<span id="x">0</span>, y=<span id="y">0</span></p>
+
+
+<!-- Zadanie 9: Zamówienie pizzy -->
+<select id="rozmiar">
+  <option value="20">Mała (20 zł)</option>
+  <option value="30">Średnia (30 zł)</option>
+  <option value="40">Duża (40 zł)</option>
+</select>
+<label><input type="checkbox" class="dodatek" value="3"> Ser (3 zł)</label>
+<label><input type="checkbox" class="dodatek" value="5"> Szynka (5 zł)</label>
+<label><input type="checkbox" class="dodatek" value="4"> Pieczarki (4 zł)</label>
+<p>Do zapłaty: <span id="suma">20</span> zł</p>
+<label><input type="checkbox" id="akcept"> Potwierdzam</label>
+<button id="zamow" disabled>Zamów</button>
+
+
+        <!--  -->
+</body>
+</html>
+
+
+
+
+
