@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaliczenie jQuery – zdarzenia (wersja C) – plik startowy</title>
+  <!-- 1. biblioteka jQuery (CDN) MUSI być przed własnym kodem -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. własny kod: cały wewnątrz $(function(){ ... }); -->
+  <script>
+    $(function(){
+      // Zadanie 1
+      // ... tu wpisz kod
+
+      $(document).on("keydown keyup", function(event){
+        $("#typ").text(event.type)
+         $("#klawisz").text(event.key)
+      })
+
+        $(document).on("mousemove", function(event){
+        $("#x").text(event.pageX)
+         $("#y").text(event.pageY)
+      })
+
+
+      let licznik = 0;
+      $("#obszar").on("click", function(){
+licznik++
+ $("#klikniecia").text(licznik)
+      })
+
+      // Zadanie 2
+      // ... tu wpisz kod
+
+      // $("#odpowiedz").on("keyup", function(){
+      //  let wartosc = $("#odpowiedz").val()
+      //     $(this).text(wartosc)
+       
+      // })
+
+$("#odpowiedz").on("keyup", function (event) {
+  let wartosc = $(this).val();
+
+  // 1. Podgląd aktualnej treści pola
+  if (wartosc.trim() === "") {
+    $("#podglad").text("---");
+  } else {
+    $("#podglad").text(wartosc);
+  }
+
+  // 2. Klawisz Enter – sprawdzenie odpowiedzi
+  if (event.key === "Enter") {
+    $("#ocena").removeClass("dobrze zle");
+
+    if (wartosc.trim() === "Warszawa") {
+      $("#ocena").text("Dobrze!").addClass("dobrze");
+    } else {
+      $("#ocena").text("Zła odpowiedź").addClass("zle");
+    }
+  }
+
+  // 3. Klawisz Escape – czyszczenie pola, podglądu i oceny
+  else if (event.key === "Escape") {
+    $(this).val("");
+    $("#podglad").text("---");
+    $("#ocena").text("").removeClass("dobrze zle");
+  }
+});
+ 
+
+
+      // Zadanie 3
+      // ... tu wpisz kod
+
+
+$("#losuj").on("click", function(){
+  let rand = Math.floor((Math.random()*3)+1)
+
+  if(rand === 3){
+  $("#pytanie").text("stolica polski?")
+  }else if(rand === 2){
+    
+  $("#pytanie").text("stolica francji?")
+  }else if(rand === 1){
+  $("#pytanie").text("stolica wloch?")
+  }
+  $("#losuj")
+})
+
+ $("#gotowy").on("change", function(){
+  if($(this).is(":checked")){
+ $("#wyslij").removeAttr("disabled")
+  }else{
+ $("#wyslij").attr("disabled", "disabled")
+  }
+ })
+
+  $("#wyslij").on("click", function(){
+    alert("odp wyslana")
+  })
+
+    });
+  </script>
+  <!-- 3. style -->
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 20px auto; padding: 0 12px; }
+    fieldset { margin-bottom: 18px; padding: 10px 14px; }
+    legend { font-weight: bold; }
+    .dobrze { color: green; font-weight: bold; }
+    .zle { color: red; font-weight: bold; }
+    p { margin: 6px 0; }
+    #obszar { width: 240px; height: 110px; background: #bbb; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Zaliczenie jQuery – zdarzenia (wersja C)</h1>
+
+  <fieldset>
+    <legend>Zadanie 1 – obiekt zdarzenia</legend>
+    <p>Typ zdarzenia: <b id="typ"></b></p>
+    <p>Klawisz: <b id="klawisz"></b></p>
+    <p>Mysz: x = <b id="x"></b>, y = <b id="y"></b></p>
+    <div id="obszar"></div>
+    <p id="klikniecia"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Zadanie 2 – reakcja na klawisze</legend>
+    <p>Stolica Polski: <input type="text" id="odpowiedz"></p>
+    <p>Podgląd: <span id="podglad">---</span></p>
+    <p id="ocena"></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Zadanie 3 – losowanie i zatwierdzenie</legend>
+    <button id="losuj">Losuj pytanie</button>
+    <p id="pytanie"></p>
+    <label><input type="checkbox" id="gotowy"> Gotowy</label>
+    <button id="wyslij" disabled>Wyślij</button>
+  </fieldset>
+</body>
+</html>

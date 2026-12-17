@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<title>strona glowna</title>
+<script src="https://code.jquery.com/jquery-4.0.0.js" integrity="sha256-9fsHeVnKBvqh3FB2HYu7g2xseAZ5MlN6Kz/qnkASV8U="
+    crossorigin="anonymous"></script>
+
+<script>
+    $(function () {
+
+
+// Zadanie 1. Za pomocą .css() ustaw kolor wszystkich linków na liście na czerwony.
+// Подсказка: селектор $("#gry a") захватывает все ссылки,
+//  .css("color", "red") красит все сразу, цикл не нужен.
+
+$("#gry a").css("color", "red");
+
+
+// Zadanie 2. Ustaw tło czwartego elementu listy na lightgrey (.eq()),
+//  a potem tło wszystkich elementów oprócz #pierwszy na lightblue (.not()).
+//   Zapisz w komentarzu, jaki kolor będzie miał czwarty element i dlaczego.
+
+
+$("#gry li").not("#pierwszy").css("background-color", "lightblue");
+  $("#gry li").eq(3).css("background-color", "lightgrey");
+
+
+//   Zadanie 3. 
+// Elementom o nieparzystych indeksach nadaj pogrubienie,
+//    a o parzystych kursywę (.odd(), .even()).
+//     Zapisz w komentarzu, które gry dostaną pogrubienie.
+
+$("#gry a").odd().css("font-weight", "bold");
+  $("#gry a").even().css("font-style", "italic");
+  
+
+//    Zadanie 4.
+//     Po kliknięciu w link dodaj do niego atrybut title
+//     z jego własnym tekstem (.attr()) 
+//     i nie pozwól stronie przeskoczyć na górę.
+
+             $("#gry a").on('click', function(element){
+element.preventDefault();
+let nazwaGry = $(this).text()
+$(this).attr("title", nazwaGry)
+             })                                                                                                                        
+
+// Zadanie 5.
+//  Pod listą wypisz w #komunikat: liczbę elementów listy, 
+//  tekst pierwszego i tekst ostatniego elementu
+//   (.length, .first(), .last(), .text()).
+
+let liczEl = $("#gry").length
+let t1 =  $("#gry li").first().text()
+let t2 = $("#gry li").last().text()
+$("#komunikat").text(liczEl + t1 +t2)
+
+
+// Zadanie 6.
+//  Przycisk „Dodaj” dodaje na końcu listy nowy <li>
+//      z tekstem z pola #tekst (.append()).
+//       Pustego tekstu nie dodawaj.
+//        Po dodaniu wyczyść pole.
+
+$("#dodaj").on('click', function(){
+    let txt = $("#tekst").val().trim()
+
+    if(txt !== ""){
+$("#gry").append("<li>"+ txt + "</li>")
+$("#tekst").val("")
+    }
+
+})
+    // Zadanie 7.
+    //   Przycisk „Przenieś” przenosi ostatni element listy na początek (.prepend()). 
+    //   Po kliknięciu liczba elementów nie może się zmienić. Wyjaśnij w komentarzu, dlaczego.
+ 
+
+$("#przenies").on('click', function(){
+
+let t2 = $("#gry li").last()
+$("#gry").prepend(t2)
+// $("#gry li").last().remove()
+
+
+// Zadanie 8.
+//  Przycisk „Dodaj” wstawia akapit <p>
+//      z napisem „Koniec listy” bezpośrednio pod listą (.after()),
+//       ale tylko raz, nawet po kilku kliknięciach.
+
+
+$("#dodaj").on("click", function () {
+    if ($("#koniec-listy").length === 0) {
+        $("#gry").after('<p id="koniec-listy">Koniec listy</p>');
+    }
+});
+
+// Zadanie 9.
+//  Dodaj trzy przyciski z osobnymi id. Każdy wypisuje w #komunikat inny tekst.
+//   Przycisk „Resetuj” czyści komunikat przez .text("").
+//    Sprawdź, że ręcznie nie kasujesz akapitu przez .remove().
+
+// Zadanie 9.
+$("#btn1").on("click", function () {
+    $("#komunikat").text("Wybrano opcję pierwszą.");
+});
+
+$("#btn2").on("click", function () {
+    $("#komunikat").text("Wybrano opcję drugą.");
+});
+
+$("#btn3").on("click", function () {
+    $("#komunikat").text("Wybrano opcję trzecią.");
+});
+
+$("#resetuj").on("click", function () {
+    $("#komunikat").text("");
+});
+
+
+
+
+
+
+
+
+
+
+
+
+})
+
+
+
+
+
+        //fun
+    })
+</script>
+<style>
+    /* style */
+</style>
+
+<body>
+
+
+    <ul id="gry">
+  <li id="pierwszy"><a href="#">Cyberpunk 2077</a></li>
+  <li><a href="#">Baldur's Gate 3</a></li>
+  <li><a href="#">Minecraft</a></li>
+  <li><a href="#">Hollow Knight</a></li>
+  <li><a href="#">Portal 2</a></li>
+  <li><a href="#">Counter-Strike 2</a></li>
+</ul>
+<input type="text" id="tekst">
+<button id="dodaj">Dodaj</button>
+<button id="resetuj">Resetuj</button>
+<button id="przenies">Przenieś</button>
+<p id="komunikat"></p>
+<div id="container"></div>
+
+    <!-- body -->
+</body>
+
+</html>

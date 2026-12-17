@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>Zaliczenie jQuery</title>
+  <style>
+    body { font-family: sans-serif; max-width: 600px; margin: 20px auto; }
+    .promocja { background: #fff3a0; }
+    .drogie { color: #b00020; }
+    .nowa { font-style: italic; }
+    .info { color: #555; }
+    .sukces { color: green; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <h1>Pizzeria</h1>
+
+  <ul id="pizze">
+    <li id="margherita" data-cena="24"><a class="nazwa" href="#">Margherita</a></li>
+    <li data-cena="28"><a class="nazwa" href="#">Capricciosa</a></li>
+    <li data-cena="32"><a class="nazwa" href="#">Pepperoni</a></li>
+    <li data-cena="35"><a class="nazwa" href="#">Quattro Formaggi</a></li>
+  </ul>
+
+  <p id="podsumowanie"></p>
+
+  <h2>Dodaj pizzę</h2>
+  <input type="text" id="nazwa" placeholder="Nazwa">
+  <input type="number" id="cena" placeholder="Cena">
+  <button id="dodaj">Dodaj do menu</button>
+  <p id="blad"></p>
+
+  <h2>Zamówienie</h2>
+  <label><input type="checkbox" id="zgoda"> Akceptuję regulamin</label>
+  <button id="zamow" disabled>Zamów</button>
+  <button id="wyczysc">Wyczyść wyróżnienia</button>
+  <p id="status" class="info">Brak zamówienia</p>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script>
+    $(function () {
+
+      // ===== Zadanie 1 - selektory, CSS i klasy =====
+
+      // 1.1 h1: kolor darkgreen i odstęp między literami 3px (jedno .css())
+
+
+      $("h1").css({
+        "color": "darkgreen",
+    "letter-spacing": "3px"
+      })
+
+      // 1.2 Drugiej pizzy dodaj klasę promocja
+$("li").eq(1).addClass("promocja")
+
+      // 1.3 Linkom z klasą nazwa zmień adres na https://pl.wikipedia.org/wiki/Pizza
+$("a.nazwa").attr("href", "https://pl.wikipedia.org/wiki/Pizza")
+
+      // 1.4 Elementom listy oprócz #margherita ustaw czcionkę 110%
+$("li").not("#margherita").css("font-size", "110%")
+
+      // 1.5 Za listą #pizze wstaw akapit "Ceny podane w złotych"
+$("#pizze").after("<p>Ceny podane w złotych</p>")
+
+      // ===== Zadanie 2 - each() i data() =====
+
+      // 2.1 W konsoli: numer od 1 i nazwa, np. "1. Margherita"
+
+
+      // 2.2 Dopisz na końcu elementu cenę z data-cena: "Margherita – 24 zł"
+
+
+      // 2.3 Jeśli cena > 30, dodaj klasę drogie
+      // 2.4 W #podsumowanie: "Łączna cena wszystkich pizz: X zł"
+ let suma = 0;
+$("li").each(function(i){
+  $(this).append(" "+$(this).data("cena"))
+  console.log(i+1 + ". "+ $(this).text())
+
+  if($(this).data("cena")>30){
+    $(this).addClass("drogie")
+  }
+suma +=$(this).data("cena")
+
+
+})
+ $("#podsumowanie").text("Łączna cena wszystkich pizz:"+suma+"zl")
+
+      // ===== Zadanie 3 - formularz =====
+
+      // 3.1 Kliknięcie "Dodaj do menu": odczytaj #nazwa i #cena
+      // 3.2 Puste pole: nic nie dodawaj, w #blad "Uzupełnij oba pola!"
+      // 3.3 Inaczej: nowy li na końcu listy (klasa nowa, data-cena, "Diavola – 33 zł")
+      // 3.4 Wyczyść oba pola i #blad
+
+
+$("#dodaj").on("click", function(){
+  let nazwa = $("#nazwa").val().trim();
+  let cena = $("#cena").val();
+  if (nazwa === "" || cena === ""){
+    $("#blad").text("Uzupełnij oba pola!")
+  }else{
+    $("ul").append("<li class='nowa' data-cena='"+ cena +"'>"+ nazwa +"</li>")
+
+ $("#nazwa").val("")
+  $("#cena").val("")
+   $("#blad").text("")
+  }
+ 
+})
+
+      // ===== Zadanie 4 - zdarzenia i klasy =====
+
+      // 4.1 #zgoda zaznaczony: odblokuj #zamow, odznaczony: zablokuj
+
+
+      // 4.2 Klik #zamow: #status = "Zamówienie przyjęte!", usuń info, dodaj sukces
+
+
+      // 4.3 Klik #wyczysc: usuń wszystkie klasy z li,
+      //     #status = "Brak zamówienia" z klasą info
+
+
+    });
+  </script>
+</body>
+</html>

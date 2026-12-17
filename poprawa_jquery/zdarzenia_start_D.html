@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zaliczenie jQuery – zdarzenia (wersja D) – plik startowy</title>
+  <!-- 1. biblioteka jQuery (CDN) MUSI być przed własnym kodem -->
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <!-- 2. własny kod: cały wewnątrz $(function(){ ... }); -->
+  <script>
+    $(function () {
+      // Zadanie 1
+      // ... tu wpisz kod
+
+
+      // $(document).on("keydown keyup", function(event){
+
+      // })
+
+      // Zadanie 2
+      // ... tu wpisz kod
+
+      $(document).on("keydown", function (event) {
+        // $("#status").removeClass()
+        if (event.key === " ") {
+
+
+          if ($("#status").text() === "Odtwarzanie") {
+            $("#status").text("Zatrzymane").removeClass("gra")
+          } else if ($("#status").text() === "Zatrzymane") {
+            $("#status").text("Odtwarzanie").addClass("gra")
+          }
+        }
+
+        let glosnosc = Number($("#glosnosc").text())
+        if (event.key === "ArrowUp") {
+          if (glosnosc < 10) {
+            glosnosc++
+          }
+          $("#glosnosc").text(glosnosc)
+        }
+        if (event.key === "ArrowDown") {
+          if (glosnosc > 0) {
+            glosnosc--
+          }
+          $("#glosnosc").text(glosnosc)
+        }
+        if (event.key === "m") {
+          glosnosc = 0
+          $("#glosnosc").text(glosnosc)
+        }
+      })
+
+      // Zadanie 3
+      // ... tu wpisz kod
+
+      $("#losuj").on("click", function () {
+        let rand = Math.floor((Math.random() * 5) + 1)
+        $("#utwor").text("Utwor " + rand)
+        console.log(rand)
+
+      })
+
+      $("#playlista").on("change", function () {
+        if ($(this).is(":checked")) {
+
+          $("#zapisz").removeAttr("disabled")
+        } else {
+          $("#zapisz").attr("disabled", "disabled")
+        }
+      })
+      $("#zapisz").on("click", function () {
+        alert("Playlista zapisana!")
+      })
+
+    });
+  </script>
+  <!-- 3. style -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 760px;
+      margin: 20px auto;
+      padding: 0 12px;
+    }
+
+    fieldset {
+      margin-bottom: 18px;
+      padding: 10px 14px;
+    }
+
+    legend {
+      font-weight: bold;
+    }
+
+    .dobrze {
+      color: green;
+      font-weight: bold;
+    }
+
+    .zle {
+      color: red;
+      font-weight: bold;
+    }
+
+    p {
+      margin: 6px 0;
+    }
+
+    .gra {
+      color: green;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>Zaliczenie jQuery – zdarzenia (wersja D)</h1>
+
+  <fieldset>
+    <legend>Zadanie 1 – obiekt zdarzenia</legend>
+    <p>Typ zdarzenia: <b id="typ"></b></p>
+    <p>Klawisz: <b id="klawisz"></b></p>
+    <p>Mysz: x = <b id="x"></b>, y = <b id="y"></b></p>
+    <p>Naciśnięcia klawiszy: <b id="naciskiecia">0</b></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Zadanie 2 – sterowanie odtwarzaczem</legend>
+    <p>Status: <span id="status">Zatrzymane</span></p>
+    <p>Głośność: <b id="glosnosc">5</b></p>
+  </fieldset>
+
+  <fieldset>
+    <legend>Zadanie 3 – losowanie i zatwierdzenie</legend>
+    <button id="losuj">Losuj utwór</button>
+    <p id="utwor"></p>
+    <label><input type="checkbox" id="playlista"> Playlista</label>
+    <button id="zapisz" disabled>Zapisz</button>
+  </fieldset>
+</body>
+
+</html>
